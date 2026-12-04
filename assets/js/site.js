@@ -97,11 +97,12 @@
   });
 
   /* reveal on view */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: .12 });
+  const markIn = el => { el.classList.add('in'); if (el.classList.contains('split')) setTimeout(() => el.classList.add('done'), 1800); };
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { markIn(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: .12 });
   $$('[data-reveal], .split, .checks').forEach(el => io.observe(el));
   $$('[data-stagger]').forEach(g => [...g.children].forEach((c, i) => { c.setAttribute('data-reveal', ''); c.style.setProperty('--d', i * 90 + 'ms'); io.observe(c); }));
   $$('.checks li').forEach((li, i) => li.style.setProperty('--i', i % 6));
-  requestAnimationFrame(() => $$('[data-reveal], .split').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) { el.classList.add('in'); io.unobserve(el); } }));
+  requestAnimationFrame(() => $$('[data-reveal], .split').forEach(el => { if (el.getBoundingClientRect().top < innerHeight) { markIn(el); io.unobserve(el); } }));
 
   /* count up */
   const cio = new IntersectionObserver(es => es.forEach(e => {

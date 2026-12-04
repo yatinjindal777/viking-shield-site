@@ -577,3 +577,9 @@ a.pill:hover{background:rgba(58,120,255,.22);box-shadow:inset 0 0 0 1px var(--bl
 .subnav{background:rgba(7,10,20,.95)}
 .svc{scroll-margin-top:70px}
 @media (max-width:760px){.svc{scroll-margin-top:62px}}
+/* keep descenders (g, y, p, j) and overshoots inside the reveal mask and gradient fill */
+.split .w{padding:.06em .04em .26em 0;margin:-.06em -.04em -.26em 0}
+.split .w>span{padding:0 .04em .22em 0;margin:0 -.04em -.22em 0}
+.split.done .w{overflow:visible}
+.silver,.accent{padding-bottom:.12em;margin-bottom:-.12em}
+h1 .accent,h2 .accent,h1 .silver,h2 .silver,h3 .silver{display:inline-block;padding:0 .04em .22em 0;margin:0 -.04em -.22em 0}
