@@ -66,6 +66,16 @@
     });
   }
 
+  /* brand film dialog */
+  const film = $('.film');
+  if (film && film.showModal) {
+    const v = $('video', film);
+    $$('.film-open').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); film.showModal(); v.currentTime = 0; v.play().catch(() => {}); }));
+    $('.film__close', film).addEventListener('click', () => film.close());
+    film.addEventListener('click', e => { if (e.target === film) film.close(); });
+    film.addEventListener('close', () => v.pause());
+  }
+
   /* split headings into words */
   $$('[data-split]').forEach(el => {
     let i = 0;
