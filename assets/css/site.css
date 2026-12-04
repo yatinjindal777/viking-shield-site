@@ -583,3 +583,6 @@ a.pill:hover{background:rgba(58,120,255,.22);box-shadow:inset 0 0 0 1px var(--bl
 .split.done .w{overflow:visible}
 .silver,.accent{padding-bottom:.12em;margin-bottom:-.12em}
 h1 .accent,h2 .accent,h1 .silver,h2 .silver,h3 .silver{display:inline-block;padding:0 .04em .22em 0;margin:0 -.04em -.22em 0}
+/* shift report timeline: line through the centre of every dot */
+.report li p::before{left:-14.5px;top:9px;width:7px;height:7px;box-shadow:0 0 0 2px var(--blue-2),0 0 0 5px var(--bg-2)}
+@media (max-width:520px){.report::before,.report::after{left:53px}.report li{grid-template-columns:46px 1fr;gap:18px}}
