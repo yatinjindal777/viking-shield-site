@@ -601,3 +601,44 @@ h1 .accent,h2 .accent,h1 .silver,h2 .silver,h3 .silver{display:inline-block;padd
 .vcard video.real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04);transition:transform 1.2s var(--ease),filter .6s;filter:saturate(.95) brightness(.85)}
 .vcard:hover video.real{transform:scale(1.1);filter:saturate(1.05) brightness(1)}
 video.real{background:#05080f}
+/* interactive Ontario coverage map */
+.omap{position:relative;border-radius:18px;overflow:hidden;background:#03050b;box-shadow:inset 0 0 0 1px var(--line-2),0 30px 80px -40px rgba(0,0,0,.9)}
+.omap img{display:block;width:100%;height:auto}
+.omap__pin{position:absolute;z-index:1;width:26px;height:26px;margin:-13px 0 0 -13px;display:grid;place-items:center;border-radius:50%}
+.omap__pin:hover,.omap__pin:focus-visible{z-index:5}
+.omap__dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px rgba(100,220,255,.16),0 0 10px rgba(100,220,255,.85);transition:transform .35s var(--ease)}
+.omap__pin:hover .omap__dot,.omap__pin:focus-visible .omap__dot{transform:scale(1.7)}
+.omap__pin--hq{z-index:3}
+.omap__pin--hq .omap__dot{width:12px;height:12px;background:#fff;box-shadow:0 0 0 4px rgba(58,120,255,.5),0 0 18px rgba(122,166,255,.95)}
+.omap__pin--hq::before,.omap__pin--hq::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(122,166,255,.7);animation:radar 2.6s var(--ease) infinite}
+.omap__pin--hq::after{animation-delay:1.3s}
+@keyframes radar{from{transform:scale(.4);opacity:1}to{transform:scale(3.4);opacity:0}}
+.omap__label{position:absolute;top:50%;transform:translateY(-50%);font:600 .64rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#d6deee;white-space:nowrap;text-shadow:0 1px 4px #000,0 0 8px #000;pointer-events:none}
+.omap__label--r{left:calc(50% + 10px)}
+.omap__label--l{right:calc(50% + 10px)}
+.omap__pin--hq .omap__label{color:#fff;font-size:.7rem}
+.omap__tip{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translate(-50%,6px);opacity:0;pointer-events:none;white-space:nowrap;padding:8px 12px;border-radius:12px;background:rgba(6,10,20,.95);box-shadow:inset 0 0 0 1px var(--line-2),0 10px 30px -10px #000;font-weight:600;font-size:.86rem;color:#fff;text-align:center;transition:opacity .25s,transform .35s var(--ease)}
+.omap__tip small{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:2px;font:500 .68rem var(--mono);letter-spacing:.06em;color:var(--blue-2)}
+.omap__tip .icon{width:12px;height:12px}
+.omap__pin:hover .omap__tip,.omap__pin:focus-visible .omap__tip{opacity:1;transform:translate(-50%,0)}
+.omap__pin:hover .omap__label,.omap__pin:focus-visible .omap__label{opacity:0}
+.omap__bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 18px;margin-top:12px;font-size:.86rem;color:var(--muted)}
+.omap__bar>span{display:inline-flex;align-items:center;gap:8px}
+@media (max-width:520px){.omap__label{font-size:.54rem}.omap__dot{width:7px;height:7px}.omap__pin{width:22px;height:22px;margin:-11px 0 0 -11px}}
+.omap-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.omap-grid--wide{grid-template-columns:1.32fr 1fr;align-items:start}
+@media (max-width:860px){.omap-grid--wide{grid-template-columns:1fr}}
+.omap__area{position:absolute;z-index:0;border:1.5px dashed rgba(122,166,255,.55);border-radius:6px;background:rgba(58,120,255,.06);pointer-events:none}
+.omap__area em{position:absolute;left:0;top:calc(100% + 6px);font:600 .6rem/1 var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-2);white-space:nowrap;text-shadow:0 1px 4px #000}
+.omap__tag{position:absolute;z-index:2;left:12px;top:12px;padding:6px 10px;border-radius:999px;background:rgba(4,6,12,.75);box-shadow:inset 0 0 0 1px var(--line-2);font:600 .64rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--blue-2)}
+.omap__label--t{left:50%;top:auto;bottom:calc(50% + 8px);transform:translateX(-50%)}
+.omap__label--b{left:50%;top:calc(50% + 8px);transform:translateX(-50%)}
+@media (max-width:620px){.omap__label--minor{display:none}.omap__area em{display:none}}
+@media (max-width:420px){.omap__pin--hq .omap__label{left:50%;right:auto;top:calc(50% + 11px);transform:translateX(-50%)}}
+.omap{container-type:inline-size}
+@container (max-width:560px){.omap__label--minor{display:none}.omap__area em{display:none}}
+.omap__pin--er .omap__tip{left:auto;right:-6px;transform:translate(0,6px)}
+.omap__pin--el .omap__tip{left:-6px;transform:translate(0,6px)}
+.omap__pin--er:hover .omap__tip,.omap__pin--er:focus-visible .omap__tip,.omap__pin--el:hover .omap__tip,.omap__pin--el:focus-visible .omap__tip{transform:translate(0,0)}
+.omap__pin--below .omap__tip{bottom:auto;top:calc(100% + 4px)}
+.omap__tip{max-width:none}
